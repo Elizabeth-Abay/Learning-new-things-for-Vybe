@@ -1,0 +1,60 @@
+Property	Description
+records	Array of Record objects, each representing a single row returned by the query
+summary	Metadata about the query execution (query type, counters, etc.)
+keys	Array of column names returned by your query
+3️⃣ Record objects
+
+Each record corresponds to one row returned by the query
+
+You access individual fields with .get(<key>):
+
+result.records.forEach(record => {
+    const node = record.get('n');  // 'n' is the variable returned in Cypher
+    console.log(node.properties);   // actual data of the node
+});
+
+4️⃣ Node, Relationship, or Value
+
+The value inside .get('n') can be:
+
+Type	What you get
+Node	.properties → object with node properties; .labels → array of labels; .identity → internal ID
+Relationship	.type, .start, .end, .properties
+Scalar	string, number, boolean, array — whatever your query returns
+
+Example:
+
+MATCH (n:Person)-[r:FRIENDS_WITH]->(m:Person)
+RETURN n, r, m;
+
+result.records.forEach(record => {
+    console.log(record.get('n').properties);
+    console.log(record.get('r').type);
+    console.log(record.get('m').properties);
+});
+
+5️⃣ Summary object
+
+result.summary contains execution metadata:
+
+const counters = result.summary.counters;
+console.log(counters.nodesCreated, counters.relationshipsCreated);
+console.log(result.summary.query.text); // original Cypher
+console.log(result.summary.resultAvailableAfter); // ms
+
+
+Useful for analytics, debugging, or checking write stats
+
+6️⃣ Key takeaways
+
+Read and write sessions both return Result objects
+
+Access data via result.records → .get('variableName')
+
+Nodes / relationships → .properties, .labels, .type
+
+summary gives query metadata (counts, execution time)
+
+The difference between read/write is not in the returned data, it’s routing and transaction behavior
+
+If you want, I can make a quick cheat sheet showing exactly what a read vs write session returns for nodes, relationships, and scalars — super handy for VyBe queries in Node.js.

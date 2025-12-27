@@ -1,0 +1,19 @@
+{
+  "name": "workingwithneo4j",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "\"Learning to work with neo4j from node\"",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "neo4j-driver": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
